@@ -1,0 +1,155 @@
+:host {
+  display: block;
+}
+
+.page-shell {
+  width: min(100% - 2rem, 960px);
+  margin: 0 auto;
+  padding: 3rem 0;
+}
+
+.page-header {
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  margin-bottom: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0.75rem;
+  font-size: clamp(2rem, 7vw, 3.5rem);
+}
+
+.panel {
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  background: white;
+  border: 1px solid #d9e2ec;
+  border-radius: 0.75rem;
+  box-shadow: 0 0.5rem 1.5rem rgb(15 23 42 / 0.06);
+}
+
+form {
+  display: grid;
+  gap: 0.65rem;
+}
+
+label {
+  margin-top: 0.5rem;
+  font-weight: 700;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #bcccdc;
+  border-radius: 0.4rem;
+  background: white;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  width: fit-content;
+  margin-top: 0.75rem;
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: #243b53;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.secondary-button {
+  margin: 0;
+  background: #e4e7eb;
+  color: #243b53;
+}
+
+.field-error, .error-banner {
+  color: #8a1c1c;
+}
+
+.field-error {
+  margin: -0.25rem 0 0;
+  font-size: 0.875rem;
+}
+
+.error-banner {
+  padding: 1rem;
+  border: 1px solid #f0b4b4;
+  border-radius: 0.5rem;
+  background: #fff0f0;
+}
+
+.section-heading, .issue-card__heading, .issue-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+}
+
+.issue-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.issue-card {
+  padding: 1rem;
+  border: 1px solid #d9e2ec;
+  border-radius: 0.6rem;
+}
+
+.issue-card h3 {
+  margin: 0.65rem 0;
+}
+
+.issue-id, .status {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.status {
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  background: #e4e7eb;
+}
+
+.issue-meta {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: #52606d;
+}
+
+@media (max-width: 600px) {
+  .page-shell {
+    padding-top: 1.5rem;
+  }
+
+  .panel {
+    padding: 1rem;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+  }
+}

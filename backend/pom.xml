@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        The Spring Boot parent manages sensible default plugin and dependency
+        versions for us. Child dependencies therefore normally do not need to
+        repeat versions, keeping the build configuration easier to maintain.
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.1.0</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.alfieday</groupId>
+    <artifactId>issue-tracker-backend</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>issue-tracker-backend</name>
+    <description>Spring Boot REST API for the issue tracker learning project</description>
+
+    <properties>
+        <!-- Java 21 is an LTS release and a useful target for modern Java revision. -->
+        <java.version>21</java.version>
+    </properties>
+
+    <dependencies>
+        <!--
+            Spring Boot 4 provides a dedicated Spring MVC starter. It brings in
+            Spring MVC, JSON support and the embedded Tomcat server used by the API.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+
+        <!-- Enables Jakarta Bean Validation annotations such as @NotBlank and @Size. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!-- Provides JUnit, AssertJ and Spring's test utilities. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Allows commands such as `mvn spring-boot:run` and executable JAR packaging. -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

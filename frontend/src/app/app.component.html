@@ -1,0 +1,81 @@
+<main class="page-shell">
+  <header class="page-header">
+    <p class="eyebrow">Spring Boot + Angular learning project</p>
+    <h1>Issue Tracker</h1>
+    <p>
+      This first milestone uses a real REST API with temporary in-memory storage.
+      Restarting the Spring backend resets the issues.
+    </p>
+  </header>
+
+  <!-- formGroup connects the HTML form to the FormGroup declared in TypeScript. -->
+  <section class="panel" aria-labelledby="create-heading">
+    <h2 id="create-heading">Create issue</h2>
+
+    <form [formGroup]="issueForm" (ngSubmit)="submitIssue()">
+      <label for="title">Title</label>
+      <input id="title" type="text" formControlName="title" maxlength="120"
+             placeholder="e.g. Add issue filtering">
+      @if (issueForm.controls.title.touched && issueForm.controls.title.invalid) {
+        <p class="field-error">A title is required and must be 120 characters or fewer.</p>
+      }
+
+      <label for="description">Description</label>
+      <textarea id="description" formControlName="description" rows="4" maxlength="1000"
+                placeholder="What needs to be done?"></textarea>
+      @if (issueForm.controls.description.touched && issueForm.controls.description.invalid) {
+        <p class="field-error">The description must be 1000 characters or fewer.</p>
+      }
+
+      <label for="priority">Priority</label>
+      <select id="priority" formControlName="priority">
+        @for (priority of priorities; track priority) {
+          <option [value]="priority">{{ formatEnum(priority) }}</option>
+        }
+      </select>
+
+      <button type="submit" [disabled]="isSaving()">
+        {{ isSaving() ? 'Creating…' : 'Create issue' }}
+      </button>
+    </form>
+  </section>
+
+  @if (errorMessage()) {
+    <p class="error-banner" role="alert">{{ errorMessage() }}</p>
+  }
+
+  <section class="panel" aria-labelledby="issues-heading">
+    <div class="section-heading">
+      <h2 id="issues-heading">Issues</h2>
+      <button class="secondary-button" type="button" (click)="loadIssues()" [disabled]="isLoading()">
+        Refresh
+      </button>
+    </div>
+
+    @if (isLoading()) {
+      <p>Loading issues…</p>
+    } @else if (issues().length === 0) {
+      <p>No issues exist yet.</p>
+    } @else {
+      <div class="issue-grid">
+        <!-- track issue.id lets Angular efficiently identify items across list updates. -->
+        @for (issue of issues(); track issue.id) {
+          <article class="issue-card">
+            <div class="issue-card__heading">
+              <span class="issue-id">#{{ issue.id }}</span>
+              <span class="status">{{ formatEnum(issue.status) }}</span>
+            </div>
+
+            <h3>{{ issue.title }}</h3>
+            <p>{{ issue.description || 'No description provided.' }}</p>
+
+            <div class="issue-meta">
+              <span><strong>Priority:</strong> {{ formatEnum(issue.priority) }}</span>
+              <span><strong>Created:</strong> {{ issue.createdAt | date:'medium' }}</span>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </section>
+</main>
