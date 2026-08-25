@@ -121,15 +121,22 @@ button:disabled {
   margin: 0.65rem 0;
 }
 
-.issue-id, .status {
+.issue-id {
   font-size: 0.85rem;
   font-weight: 700;
 }
 
-.status {
+/* .status {
   padding: 0.25rem 0.55rem;
   border-radius: 999px;
   background: #e4e7eb;
+} */
+
+.status-select {
+  width: auto;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.85rem;
+  font-weight: 700;
 }
 
 .issue-meta {

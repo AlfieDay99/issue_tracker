@@ -75,6 +75,23 @@ public class IssueService {
         return issue;
     }
 
+    /** Create server-owned fields here rather than trusting values from the client. */
+    public Issue updateStatus(long id, IssueStatus newStatus) {
+        Issue existingIssue = findById(id);
+        
+        Issue updatedIssue = new Issue(
+                existingIssue.id(),
+                existingIssue.title(),
+                existingIssue.description(),
+                newStatus,
+                existingIssue.priority(),
+                existingIssue.createdAt()
+        );
+
+        issues.put(id, updatedIssue);
+        return updatedIssue;
+    }
+
     private void createSeedIssue(
             String title,
             String description,

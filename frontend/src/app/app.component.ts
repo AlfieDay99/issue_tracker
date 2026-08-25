@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { finalize } from 'rxjs';
-import { CreateIssueRequest, Issue, IssuePriority } from './models/issue.model';
+import { CreateIssueRequest, Issue, IssuePriority, IssueStatus } from './models/issue.model';
 import { IssueService } from './services/issue.service';
 
 /**
@@ -30,6 +30,7 @@ export class AppComponent implements OnInit {
   readonly errorMessage = signal('');
 
   readonly priorities: IssuePriority[] = ['LOW', 'MEDIUM', 'HIGH'];
+  readonly statuses: IssueStatus[] = ['TODO', 'IN_PROGRESS', 'DONE'] ;
 
   /*
    * Reactive Forms keep form state and validation in TypeScript. nonNullable means
@@ -84,6 +85,43 @@ export class AppComponent implements OnInit {
         )
       });
   }
+
+  /** 
+   * Called when the user selects a different status for an issue
+   */
+  onStatusChange(issue: Issue, event: Event): void {
+    const selectElement = event.target as HTMLSelectElement;
+
+    const newStatus = selectElement.value as IssueStatus;
+
+    if (newStatus === issue.status) {
+      return;
+    }
+
+    this.errorMessage.set('');
+
+    this.issueService.updateIssueStatus(issue.id, newStatus)
+    .subscribe({
+      next: (updatedIssue) => {
+        this.issues.update(( currentIssues) => 
+        currentIssues.map((currentIssue) =>
+        currentIssue.id === updatedIssue.id
+        ? updatedIssue
+        : currentIssue
+        )
+        );
+      },
+
+      error: () => {
+        this.errorMessage.set(
+          'Could not update the issue status. Check the backend logs.'
+        );
+
+        selectElement.value = issue.status;
+      }
+    });
+  }
+
 
   /** Convert values such as IN_PROGRESS into display text such as In Progress. */
   formatEnum(value: string): string {

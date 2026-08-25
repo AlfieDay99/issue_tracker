@@ -41,4 +41,30 @@ class IssueServiceTest {
                 .isInstanceOf(IssueNotFoundException.class)
                 .hasMessage("Issue with id 999 was not found");
     }
+
+    @Test
+    void updateStatusChangesTheIssueStatus() {
+        IssueService service = new IssueService();
+
+        Issue originalIssue = service.findById(2L);
+        Issue updatedIssue = service.updateStatus(2L, IssueStatus.DONE);
+
+
+        assertThat(updatedIssue.id()).isEqualTo(originalIssue.id()); // IDs 1 and 2 are seed data.
+        assertThat(updatedIssue.title()).isEqualTo(originalIssue.title());
+        assertThat(updatedIssue.description()).isEqualTo(originalIssue.description());
+        assertThat(updatedIssue.status()).isEqualTo(IssueStatus.DONE);
+        assertThat(updatedIssue.priority()).isEqualTo(originalIssue.priority());
+        assertThat(updatedIssue.createdAt()).isEqualTo(originalIssue.createdAt());
+        assertThat(service.findById(2).status()).isEqualTo(IssueStatus.DONE);
+    }
+
+    @Test
+    void updateStatusThrowsDomainExceptionWhenIssueDoesNotExist() {
+        IssueService service = new IssueService();
+
+        assertThatThrownBy(() -> service.updateStatus(999L, IssueStatus.DONE))
+                .isInstanceOf(IssueNotFoundException.class)
+                .hasMessage("Issue with id 999 was not found");
+    }
 }

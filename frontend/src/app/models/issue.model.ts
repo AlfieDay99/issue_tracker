@@ -22,3 +22,9 @@ export interface CreateIssueRequest {
   description: string;
   priority: IssuePriority;
 }
+
+/** Shape of the PATCH request used to change an issues status. */
+export interface UpdateIssueStatusRequest {
+  status: IssueStatus;
+}
+

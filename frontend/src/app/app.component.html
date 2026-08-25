@@ -63,7 +63,20 @@
           <article class="issue-card">
             <div class="issue-card__heading">
               <span class="issue-id">#{{ issue.id }}</span>
-              <span class="status">{{ formatEnum(issue.status) }}</span>
+              <select
+                class="status-select"
+                [attr.aria-label]="'Status for issue ' + issue.id"
+                (change)="onStatusChange(issue, $event)"
+                >
+                  @for (status of statuses; track status) {
+                    <option 
+                    [value]="status"
+                    [selected]="status === issue.status"
+                    >
+                      {{ formatEnum(status) }}
+                    </option>
+                  }
+              </select>              
             </div>
 
             <h3>{{ issue.title }}</h3>
